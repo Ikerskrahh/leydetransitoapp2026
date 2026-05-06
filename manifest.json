@@ -1,4 +1,4 @@
-
+{
   "name": "Ley 769 de 2002 — Código de Tránsito",
   "short_name": "Ley 769",
   "description": "Guía interactiva del Código Nacional de Tránsito Terrestre de Colombia",
@@ -10,7 +10,7 @@
   "icons": [
     {
       "src": "icono.png",
-      "sizes": "192x192",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
     }
