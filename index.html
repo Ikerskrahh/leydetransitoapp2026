@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="theme-color" content="#0f1117"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Ley 769"/>
+<meta name="description" content="Guía interactiva del Código Nacional de Tránsito Terrestre de Colombia — Ley 769 de 2002"/>
+<link rel="manifest" href="manifest.json"/>
+<title>Ley 769 de 2002 — Código de Tránsito</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #0f1117;
+  --surface: #181c27;
+  --surface2: #1f2435;
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.15);
+  --text: #f0f2f7;
+  --text2: #8b92a8;
+  --text3: #555d73;
+  --accent: #f5a623;
+  --accent-dim: rgba(245,166,35,0.12);
+  --accent-text: #c07a00;
+  --blue: #4a9eff;
+  --blue-dim: rgba(74,158,255,0.12);
+  --teal: #2ec4a9;
+  --teal-dim: rgba(46,196,169,0.12);
+  --red: #ff5f5f;
+  --red-dim: rgba(255,95,95,0.12);
+  --green: #5ecb7a;
+  --green-dim: rgba(94,203,122,0.12);
+  --purple: #9b7fff;
+  --purple-dim: rgba(155,127,255,0.12);
+  --pink: #f472b6;
+  --pink-dim: rgba(244,114,182,0.12);
+  --radius: 14px;
+  --radius-sm: 8px;
+  --sans: 'DM Sans', system-ui, sans-serif;
+  --serif: 'DM Serif Display', Georgia, serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { font-size: 16px; }
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* HEADER */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(15,17,23,0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: env(safe-area-inset-top, 0) 0 0;
+}
+.header-inner {
+  padding: 14px 16px 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.header-logo {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  background: var(--accent-dim);
+  border: 1px solid rgba(245,166,35,0.25);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.header-text { flex: 1; min-width: 0; }
+.header-title { font-family: var(--serif); font-size: 17px; color: var(--text); line-height: 1.2; }
+.header-sub { font-size: 11px; color: var(--text2); margin-top: 1px; }
+.header-badge {
+  font-size: 11px; font-weight: 500;
+  background: var(--accent-dim); color: var(--accent);
+  border: 1px solid rgba(245,166,35,0.2);
+  padding: 3px 10px; border-radius: 999px;
+  flex-shrink: 0;
+}
+
+/* SEARCH */
+.search-section { padding: 12px 16px 0; }
+.search-box {
+  position: relative;
+  display: flex; align-items: center;
+}
+.search-icon {
+  position: absolute; left: 12px;
+  font-size: 18px; color: var(--text3);
+  pointer-events: none;
+}
+#searchInput {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 15px;
+  padding: 11px 40px 11px 40px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+#searchInput::placeholder { color: var(--text3); }
+#searchInput:focus { border-color: var(--border2); }
+.clear-btn {
+  position: absolute; right: 12px;
+  background: none; border: none; cursor: pointer;
+  color: var(--text3); font-size: 18px;
+  display: none; align-items: center; padding: 2px;
+}
+.clear-btn.visible { display: flex; }
+
+/* FILTERS */
+.filters-section {
+  padding: 10px 16px 12px;
+  display: flex; gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.filters-section::-webkit-scrollbar { display: none; }
+.filter-pill {
+  flex-shrink: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text2);
+  font-family: var(--sans);
+  font-size: 13px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.filter-pill:active { transform: scale(0.96); }
+.filter-pill.active {
+  background: var(--accent-dim);
+  border-color: rgba(245,166,35,0.35);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* STATS */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 0 16px 16px;
+}
+.stat-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 10px;
+  text-align: center;
+}
+.stat-val { font-family: var(--serif); font-size: 20px; color: var(--accent); }
+.stat-lbl { font-size: 11px; color: var(--text2); margin-top: 2px; line-height: 1.3; }
+
+/* RESULTS */
+.results-bar {
+  padding: 0 16px 8px;
+  font-size: 12px; color: var(--text3);
+}
+.results-bar span { color: var(--text2); font-weight: 500; }
+
+/* CARDS */
+.cards-list {
+  padding: 0 16px;
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 24px);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color 0.2s;
+  cursor: pointer;
+}
+.card.open { border-color: var(--border2); }
+.card-head {
+  display: flex; align-items: flex-start;
+  gap: 12px; padding: 14px;
+}
+.card-ico {
+  width: 40px; height: 40px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+.card-info { flex: 1; min-width: 0; }
+.card-cat { font-size: 10px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 3px; }
+.card-title { font-size: 15px; font-weight: 500; color: var(--text); line-height: 1.35; }
+.card-summary { font-size: 13px; color: var(--text2); margin-top: 4px; line-height: 1.5; }
+.card-chevron {
+  font-size: 18px; color: var(--text3); flex-shrink: 0;
+  transition: transform 0.25s; margin-top: 2px;
+}
+.card.open .card-chevron { transform: rotate(180deg); }
+
+.card-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+.card.open .card-body { max-height: 800px; }
+.card-body-inner {
+  padding: 0 14px 14px;
+  border-top: 1px solid var(--border);
+  margin-top: 0;
+  padding-top: 14px;
+}
+.card-body-inner p {
+  font-size: 14px; color: var(--text2);
+  line-height: 1.7; margin-bottom: 10px;
+}
+.card-body-inner p:last-of-type { margin-bottom: 0; }
+.card-body-inner strong { color: var(--text); font-weight: 500; }
+.arts-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.art-tag {
+  font-size: 11px; padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text3);
+}
+
+/* EMPTY */
+.empty {
+  text-align: center; padding: 4rem 2rem;
+  color: var(--text3); font-size: 15px; line-height: 1.6;
+}
+.empty-icon { font-size: 48px; margin-bottom: 12px; opacity: 0.3; display: block; }
+
+/* HIGHLIGHT */
+mark.hl { background: rgba(245,166,35,0.25); color: var(--accent); border-radius: 3px; padding: 0 2px; }
+
+/* INSTALL BANNER */
+#installBanner {
+  display: none;
+  margin: 0 16px 12px;
+  background: var(--blue-dim);
+  border: 1px solid rgba(74,158,255,0.2);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  gap: 10px; align-items: center;
+}
+#installBanner.show { display: flex; }
+.install-text { flex: 1; font-size: 13px; color: var(--blue); line-height: 1.4; }
+.install-btn {
+  flex-shrink: 0;
+  background: var(--blue);
+  color: #fff;
+  border: none; border-radius: var(--radius-sm);
+  font-family: var(--sans); font-size: 13px; font-weight: 500;
+  padding: 7px 14px; cursor: pointer;
+}
+.install-close {
+  background: none; border: none; cursor: pointer;
+  color: var(--text3); font-size: 18px; flex-shrink: 0;
+  padding: 0;
+}
+
+@media (min-width: 480px) {
+  .header-inner { padding: 16px 24px 14px; }
+  .search-section, .filters-section { padding-left: 24px; padding-right: 24px; }
+  .stats-row { padding-left: 24px; padding-right: 24px; }
+  .results-bar { padding-left: 24px; padding-right: 24px; }
+  .cards-list { padding-left: 24px; padding-right: 24px; }
+  #installBanner { margin-left: 24px; margin-right: 24px; }
+}
+@media (min-width: 720px) {
+  .cards-list { display: grid; grid-template-columns: 1fr 1fr; }
+  .card.spanning { grid-column: 1 / -1; }
+}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="header-logo">🚦</div>
+    <div class="header-text">
+      <div class="header-title">Ley 769 de 2002</div>
+      <div class="header-sub">Código Nacional de Tránsito</div>
+    </div>
+    <div class="header-badge">Colombia</div>
+  </div>
+  <div class="search-section">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input id="searchInput" type="search" placeholder="Buscar tema, multa, infracción..." autocomplete="off" autocorrect="off" spellcheck="false"/>
+      <button class="clear-btn" id="clearBtn" aria-label="Limpiar búsqueda">✕</button>
+    </div>
+  </div>
+  <div class="filters-section" id="filtersRow">
+    <button class="filter-pill active" data-cat="all">Todos</button>
+    <button class="filter-pill" data-cat="general">General</button>
+    <button class="filter-pill" data-cat="licencias">Licencias</button>
+    <button class="filter-pill" data-cat="vehiculos">Vehículos</button>
+    <button class="filter-pill" data-cat="conduccion">Conducción</button>
+    <button class="filter-pill" data-cat="infracciones">Infracciones</button>
+    <button class="filter-pill" data-cat="peatones">Peatones</button>
+  </div>
+</header>
+
+<main>
+  <div class="stats-row">
+    <div class="stat-box"><div class="stat-val">12</div><div class="stat-lbl">Temas principales</div></div>
+    <div class="stat-box"><div class="stat-val">186</div><div class="stat-lbl">Artículos</div></div>
+    <div class="stat-box"><div class="stat-val">2002</div><div class="stat-lbl">Expedición</div></div>
+  </div>
+
+  <div id="installBanner">
+    <div class="install-text">📲 Instala esta app en tu dispositivo para usarla sin conexión.</div>
+    <button class="install-btn" id="installBtn">Instalar</button>
+    <button class="install-close" id="installClose" aria-label="Cerrar">✕</button>
+  </div>
+
+  <div class="results-bar"><span id="countSpan">12</span> temas encontrados</div>
+  <div class="cards-list" id="cardsList"></div>
+</main>
+
+<script>
+const DATA = [
+  {cat:"general",color:"accent",icon:"🏛️",
+   tag:"Título I — Principios Generales",
+   title:"Objeto y ámbito de aplicación",
+   summary:"Regula la circulación de peatones, usuarios, pasajeros, conductores y vehículos por vías públicas o privadas.",
+   arts:["Art. 1","Art. 2","Art. 3","Art. 4"],
+   body:`<p><strong>Objeto:</strong> La Ley 769 de 2002 regula el tránsito de personas, animales y vehículos por las vías públicas o privadas abiertas al público en todo el territorio nacional.</p>
+<p><strong>Autoridades de tránsito:</strong> Ministerio de Transporte, Policía Nacional (Dirección de Tránsito), alcaldes, organismos de tránsito municipales y distritales, e inspectores de tránsito.</p>
+<p><strong>Principios:</strong> Seguridad, solidaridad, coordinación, calidad, eficiencia y educación vial.</p>`},
+
+  {cat:"licencias",color:"teal",icon:"🪪",
+   tag:"Título IV — Licencias de Conducción",
+   title:"Licencias de conducción y categorías",
+   summary:"Requisitos, categorías y vigencia de las licencias para diferentes tipos de vehículos.",
+   arts:["Art. 19","Art. 20","Art. 21","Art. 22","Art. 23","Art. 24"],
+   body:`<p><strong>Categorías principales:</strong></p>
+<p>• <strong>A1:</strong> Motocicletas hasta 125 cc — mínimo 16 años.<br>• <strong>A2:</strong> Motocicletas y cuatrimotos — mínimo 16 años.<br>• <strong>B1:</strong> Automóviles, camperos, camionetas — mínimo 16 años.<br>• <strong>B2:</strong> Camiones rígidos, microbuses — mínimo 18 años.<br>• <strong>B3:</strong> Vehículos articulados — mínimo 18 años.<br>• <strong>C1, C2, C3:</strong> Servicio público de pasajeros — mínimo 18 años.</p>
+<p><strong>Vigencia:</strong> Las licencias para servicio particular tienen vigencia indefinida. Las de servicio público se renuevan cada 3 años con examen médico.</p>
+<p><strong>Requisitos:</strong> Identificación, examen médico en IPS habilitada, prueba teórica y práctica.</p>`},
+
+  {cat:"vehiculos",color:"amber",icon:"🚗",
+   tag:"Título V — Vehículos",
+   title:"Registro y requisitos de los vehículos",
+   summary:"Matrícula, SOAT, revisión técnico-mecánica y documentos obligatorios.",
+   arts:["Art. 30","Art. 31","Art. 32","Art. 33","Art. 34","Art. 35","Art. 36"],
+   body:`<p><strong>Matrícula:</strong> Todo vehículo debe estar matriculado ante un organismo de tránsito y portar sus placas. Queda registrado en el RUNT.</p>
+<p><strong>Documentos obligatorios:</strong></p>
+<p>• Licencia de tránsito (tarjeta de propiedad).<br>• SOAT vigente.<br>• Certificado de Revisión Técnico-Mecánica vigente.<br>• Licencia de conducción del conductor.</p>
+<p><strong>Revisión técnico-mecánica:</strong> Particulares: exentos 2 primeros años, luego cada 2 años. Servicio público: revisión anual.</p>
+<p><strong>SOAT:</strong> Cubre lesiones y muerte de ocupantes y terceros independientemente de la culpa.</p>`},
+
+  {cat:"conduccion",color:"purple",icon:"🚦",
+   tag:"Título VI — Normas de Conducción",
+   title:"Reglas de circulación y señales de tránsito",
+   summary:"Velocidades máximas, prelación de vía, cinturón, cascos y jerarquía de señales.",
+   arts:["Art. 60","Art. 61","Art. 62","Art. 63","Art. 64","Art. 65","Art. 66","Art. 77","Art. 78"],
+   body:`<p><strong>Velocidades máximas (Art. 106):</strong></p>
+<p>• Zonas residenciales: 30 km/h.<br>• Zona urbana: 50 km/h.<br>• Carreteras: 80 km/h.<br>• Autopistas: 120 km/h.</p>
+<p><strong>Prelación:</strong> Vehículos de emergencia tienen prelación absoluta. En intersecciones sin semáforo, tiene prelación quien lleva la derecha.</p>
+<p><strong>Cinturón:</strong> Obligatorio para conductor y todos los pasajeros.</p>
+<p><strong>Cascos:</strong> Obligatorios para conductores y parrilleros de motocicletas (norma NTC).</p>
+<p><strong>Jerarquía señales:</strong> 1. Agente de tránsito → 2. Semáforos → 3. Señales verticales → 4. Marcas en pavimento.</p>
+<p><strong>Prohibiciones:</strong> Celular sin manos libres, conducir ebrio, no ceder el paso en pasos peatonales.</p>`},
+
+  {cat:"infracciones",color:"red",icon:"⚠️",
+   tag:"Título XIII — Infracciones y Sanciones",
+   title:"Clasificación de infracciones y multas",
+   summary:"Tipos de infracciones A, B, C y D con sus multas en SMDLV.",
+   arts:["Art. 131","Art. 132","Art. 133","Art. 134"],
+   body:`<p><strong>Infracción tipo A — 4 SMDLV:</strong> No portar documentos, no usar cinturón ni casco, estacionarse en sitios prohibidos.</p>
+<p><strong>Infracción tipo B — 8 SMDLV:</strong> No dar prelación a peatones, no respetar señales, documentos vencidos, falta de revisión técnico-mecánica.</p>
+<p><strong>Infracción tipo C — 15 SMDLV:</strong> Exceder la velocidad máxima, conducir en contravía, no respetar semáforos en rojo, adelantar en zona prohibida.</p>
+<p><strong>Infracción tipo D — 30 SMDLV:</strong> Conducir bajo efectos del alcohol, huir del lugar del accidente, conducir con licencia cancelada o suspendida.</p>`},
+
+  {cat:"infracciones",color:"red",icon:"🍺",
+   tag:"Alcohol y Sustancias Psicoactivas",
+   title:"Conducción bajo efectos del alcohol",
+   summary:"Límites de alcoholemia, sanciones por grado e inmovilización del vehículo.",
+   arts:["Art. 131","Art. 152","Art. 153"],
+   body:`<p><strong>Grado 1 (0.40–0.99 g/L):</strong> Multa 30 SMDLV + suspensión licencia 1 año.</p>
+<p><strong>Grado 2 (1.00–1.49 g/L):</strong> Multa 60 SMDLV + suspensión licencia 3 años.</p>
+<p><strong>Grado 3 (≥ 1.50 g/L):</strong> Multa 90 SMDLV + suspensión 10 años. Reincidencia: cancelación definitiva.</p>
+<p><strong>Servicio público:</strong> Límite cero. Cualquier resultado positivo implica multa y suspensión.</p>
+<p><strong>Negativa a la prueba:</strong> Equivale automáticamente al grado 3.</p>
+<p><strong>Sustancias psicoactivas:</strong> Mismas sanciones que grado 3.</p>`},
+
+  {cat:"peatones",color:"green",icon:"🚶",
+   tag:"Título X — Peatones y Ciclistas",
+   title:"Derechos y deberes de peatones y ciclistas",
+   summary:"Prelación en cruces demarcados, normas de cruce y obligaciones de ciclistas.",
+   arts:["Art. 56","Art. 57","Art. 58","Art. 59","Art. 94","Art. 95"],
+   body:`<p><strong>Prelación peatonal:</strong> Prelación absoluta sobre vehículos en cruces peatonales demarcados. No ceder es infracción tipo B.</p>
+<p><strong>Deberes del peatón:</strong></p>
+<p>• Cruzar por pasos peatonales o esquinas.<br>• No transitar por vías destinadas a vehículos.<br>• Obedecer señales de tránsito.</p>
+<p><strong>Ciclistas:</strong> Circular por carriles o ciclovías exclusivas. En vías sin carril, por el costado derecho. Casco obligatorio para menores de 14 años.</p>
+<p><strong>Bicicletas eléctricas:</strong> Hasta 25 km/h asistidos = bicicleta. Más velocidad = aplican normas de motocicleta.</p>`},
+
+  {cat:"conduccion",color:"pink",icon:"🚑",
+   tag:"Accidentes de Tránsito",
+   title:"Procedimiento en caso de accidente",
+   summary:"Obligaciones del conductor, asistencia a víctimas y reporte a autoridades.",
+   arts:["Art. 143","Art. 144","Art. 145","Art. 146"],
+   body:`<p><strong>Obligaciones inmediatas:</strong></p>
+<p>1. Detenerse y prestar auxilio a las víctimas.<br>2. Solicitar la presencia de un agente de tránsito o la Policía.<br>3. Suministrar datos de identificación y del vehículo.<br>4. Colaborar con las autoridades.</p>
+<p><strong>Abandonar el lugar</strong> con víctimas sin prestar auxilio es infracción tipo D y puede acarrear responsabilidad penal.</p>
+<p><strong>SOAT:</strong> Cubre gastos médicos, indemnización por muerte e incapacidad permanente, independientemente de la culpa.</p>`},
+
+  {cat:"vehiculos",color:"amber",icon:"🏍️",
+   tag:"Motocicletas",
+   title:"Normas específicas para motocicletas",
+   summary:"Restricciones, obligaciones del parrillero, documentos requeridos y prohibiciones.",
+   arts:["Art. 94","Art. 95","Art. 96","Art. 97"],
+   body:`<p><strong>Casco:</strong> Obligatorio para conductor y parrillero. Debe cumplir NTC 4533 o equivalente internacional.</p>
+<p><strong>Parrillero:</strong> Permitido con casco certificado. Algunos municipios tienen restricciones de horario.</p>
+<p><strong>Prohibiciones:</strong></p>
+<p>• No circular entre carriles.<br>• No transportar objetos que dificulten el manejo.<br>• No llevar menores sin sistemas de retención adecuados.</p>
+<p><strong>Mototaxis:</strong> Prohibido el transporte remunerado sin habilitación formal. Infracción grave con inmovilización.</p>`},
+
+  {cat:"infracciones",color:"teal",icon:"🔒",
+   tag:"Inmovilización de Vehículos",
+   title:"Causales de inmovilización del vehículo",
+   summary:"Causas de retención por el agente de tránsito y proceso para recuperar el vehículo.",
+   arts:["Art. 122","Art. 123","Art. 124","Art. 125"],
+   body:`<p><strong>Causales:</strong></p>
+<p>• Conducir bajo el efecto del alcohol o drogas.<br>• No portar licencia de conducción o estar cancelada.<br>• SOAT no portado o vencido.<br>• Vehículo sin matrícula o con placas adulteradas.<br>• Exceso de velocidad ≥ 30% sobre el límite.<br>• Transporte ilegal de pasajeros o mercancías.</p>
+<p><strong>Recuperación:</strong> Acreditar solución de la causal + pagar grúa, parqueadero y multa.</p>
+<p><strong>Abandono:</strong> Si no se reclama en 30 días, el vehículo puede ser subastado.</p>`},
+
+  {cat:"general",color:"purple",icon:"📚",
+   tag:"Educación Vial",
+   title:"Educación vial y cultura ciudadana",
+   summary:"Obligación de incluir educación vial en el sistema educativo y campañas de prevención.",
+   arts:["Art. 56","Art. 57","Art. 58","Art. 59"],
+   body:`<p><strong>Educación en instituciones:</strong> La educación vial debe incluirse desde preescolar hasta bachillerato como parte de la formación ciudadana.</p>
+<p><strong>Campañas de prevención:</strong> El Ministerio de Transporte y las autoridades locales deben promover campañas de seguridad vial en temporadas de alta accidentalidad.</p>
+<p><strong>Empresas transportadoras:</strong> Obligadas a capacitar permanentemente a sus conductores en normas de tránsito y conducción segura.</p>
+<p><strong>Fondo de seguridad vial:</strong> Parte de los recursos de multas se destinan a programas de educación y prevención vial.</p>`},
+
+  {cat:"conduccion",color:"blue",icon:"🛣️",
+   tag:"Señales y Demarcaciones",
+   title:"Semáforos, señales y marcas viales",
+   summary:"Significado de los colores del semáforo, tipos de señales y jerarquía de cumplimiento.",
+   arts:["Art. 113","Art. 114","Art. 115","Art. 116","Art. 117","Art. 118"],
+   body:`<p><strong>Semáforos:</strong></p>
+<p>• <strong>Rojo:</strong> Detenerse antes de la línea de parada.<br>• <strong>Amarillo:</strong> Precaución, detener si es seguro.<br>• <strong>Verde:</strong> Continuar con precaución.<br>• <strong>Flecha verde:</strong> Solo el movimiento indicado.</p>
+<p><strong>Líneas en la vía:</strong></p>
+<p>• <strong>Línea central continua amarilla:</strong> Prohibido adelantar en ambos sentidos.<br>• <strong>Línea central discontinua amarilla:</strong> Adelantamiento permitido con precaución.<br>• <strong>Línea blanca continua:</strong> Prohíbe cambio de carril.</p>`}
+];
+
+const COLOR_MAP = {
+  accent: { bg: 'rgba(245,166,35,0.12)', text: '#f5a623' },
+  teal:   { bg: 'rgba(46,196,169,0.12)',  text: '#2ec4a9' },
+  amber:  { bg: 'rgba(245,166,35,0.12)',  text: '#f5a623' },
+  purple: { bg: 'rgba(155,127,255,0.12)', text: '#9b7fff' },
+  red:    { bg: 'rgba(255,95,95,0.12)',   text: '#ff5f5f' },
+  green:  { bg: 'rgba(94,203,122,0.12)',  text: '#5ecb7a' },
+  pink:   { bg: 'rgba(244,114,182,0.12)', text: '#f472b6' },
+  blue:   { bg: 'rgba(74,158,255,0.12)',  text: '#4a9eff' },
+};
+
+let activeFilter = 'all';
+let searchTerm = '';
+let openId = null;
+
+function hl(text, q) {
+  if (!q) return text;
+  const re = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`, 'gi');
+  return text.replace(re, "<mark class='hl'>$1</mark>");
+}
+
+function render() {
+  const q = searchTerm.toLowerCase().trim();
+  const list = document.getElementById('cardsList');
+  const countEl = document.getElementById('countSpan');
+
+  const results = DATA.filter(d => {
+    const catOk = activeFilter === 'all' || d.cat === activeFilter;
+    if (!q) return catOk;
+    const hay = (d.tag + d.title + d.summary + d.body).toLowerCase();
+    return catOk && hay.includes(q);
+  });
+
+  countEl.textContent = results.length;
+  document.getElementById('clearBtn').classList.toggle('visible', searchTerm.length > 0);
+
+  if (!results.length) {
+    list.innerHTML = `<div class="empty"><span class="empty-icon">🔍</span>Sin resultados para "<strong>${searchTerm}</strong>".<br>Intenta con otro término.</div>`;
+    return;
+  }
+
+  list.innerHTML = results.map(d => {
+    const c = COLOR_MAP[d.color] || COLOR_MAP.accent;
+    const id = d.cat + d.title;
+    const isOpen = openId === id;
+    return `<div class="card${isOpen ? ' open' : ''}" data-id="${id}" onclick="toggle(this)">
+      <div class="card-head">
+        <div class="card-ico" style="background:${c.bg}">${d.icon}</div>
+        <div class="card-info">
+          <div class="card-cat" style="color:${c.text}">${d.tag}</div>
+          <div class="card-title">${hl(d.title, q)}</div>
+          <div class="card-summary">${hl(d.summary, q)}</div>
+        </div>
+        <div class="card-chevron">⌄</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          ${d.body}
+          <div class="arts-row">${d.arts.map(a=>`<span class="art-tag">${a}</span>`).join('')}</div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggle(el) {
+  const id = el.dataset.id;
+  openId = openId === id ? null : id;
+  render();
+  if (openId) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+}
+
+document.getElementById('searchInput').addEventListener('input', function() {
+  searchTerm = this.value;
+  openId = null;
+  render();
+});
+
+document.getElementById('clearBtn').addEventListener('click', () => {
+  searchTerm = '';
+  document.getElementById('searchInput').value = '';
+  openId = null;
+  render();
+});
+
+document.getElementById('filtersRow').addEventListener('click', e => {
+  const btn = e.target.closest('.filter-pill');
+  if (!btn) return;
+  document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  activeFilter = btn.dataset.cat;
+  openId = null;
+  render();
+});
+
+// PWA install prompt
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('installBanner').classList.add('show');
+});
+document.getElementById('installBtn').addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  document.getElementById('installBanner').classList.remove('show');
+});
+document.getElementById('installClose').addEventListener('click', () => {
+  document.getElementById('installBanner').classList.remove('show');
+});
+window.addEventListener('appinstalled', () => {
+  document.getElementById('installBanner').classList.remove('show');
+});
+
+// Service Worker
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+
+render();
+</script>
+</body>
+</html>
